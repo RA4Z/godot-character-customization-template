@@ -10,6 +10,7 @@ const MOUSE_SENSITIVITY = 0.002
 @onready var anim_player = $AnimationPlayer
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera_vertical: Node3D = $CameraPivot/CameraVertical
+@onready var cabelo_slot: Node3D = $Visuals/Skeleton3D/HeadBone/Hair
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -74,3 +75,14 @@ func _update_animations(input_dir):
 		# Caso de segurança: se não estiver tocando nada, toca idle
 		elif anim_player.current_animation != "Female/idle":
 			anim_player.play("Female/idle", 0.5)
+
+func change_hair(hair_name: String):
+	for child in cabelo_slot.get_children():
+		child.queue_free()
+
+		var caminho = "res://customization/design/hair" + hair_name + ".tscn"
+		var nova_cena_cabelo = load(caminho)
+
+		if nova_cena_cabelo:
+			var instancia = nova_cena_cabelo.instantiate()
+			cabelo_slot.add_child(instancia)
